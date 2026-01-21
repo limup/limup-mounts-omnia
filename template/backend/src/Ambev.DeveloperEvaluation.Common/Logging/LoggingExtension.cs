@@ -75,12 +75,13 @@ public static class LoggingExtension
                     .WriteTo.Console
                     (
                         outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext} {Message:lj}{NewLine}{Exception}"
-                    )
-                    .WriteTo.File(
-                        "logs/log-.txt",
-                        rollingInterval: RollingInterval.Day,
-                        outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext} {Message:lj}{NewLine}{Exception}"
                     );
+                // File logging disabled in Docker to avoid permission issues
+                // .WriteTo.File(
+                //     "logs/log-.txt",
+                //     rollingInterval: RollingInterval.Day,
+                //     outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext} {Message:lj}{NewLine}{Exception}"
+                // );
             }
         });
 

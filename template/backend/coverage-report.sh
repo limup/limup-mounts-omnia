@@ -13,13 +13,15 @@ dotnet test  Ambev.DeveloperEvaluation.sln --no-restore --verbosity normal \
 /p:CollectCoverage=true \
 /p:CoverletOutputFormat=cobertura \
 /p:CoverletOutput=./TestResults/coverage.cobertura.xml \
-/p:Exclude="[*]*.Program,[*]*.Startup,[*]*.Migrations.*"
+/p:Exclude="[*]*.Program,[*]*.Startup,[*]*.Migrations.*" \
+/p:Include="[Ambev.DeveloperEvaluation.*]*"
 
 echo "Generate coverage report"
 reportgenerator \
 -reports:"./tests/**/TestResults/coverage.cobertura.xml" \
 -targetdir:"./TestResults/CoverageReport" \
--reporttypes:Html
+-reporttypes:Html \
+-assemblyfilters:"-Ambev.DeveloperEvaluation.Unit;-Ambev.DeveloperEvaluation.Integration;-Ambev.DeveloperEvaluation.Functional"
 
 echo "Removing temporary files"
 rm -rf bin obj

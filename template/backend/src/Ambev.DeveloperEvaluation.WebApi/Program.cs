@@ -55,6 +55,7 @@ public class Program
 
             var app = builder.Build();
             
+            // Apply database migrations automatically on startup
             using (var scope = app.Services.CreateScope())
             {
                 var services = scope.ServiceProvider;
@@ -99,7 +100,7 @@ public class Program
         catch (Exception ex)
         {
             Log.Fatal(ex, "Application terminated unexpectedly: {Message}", ex.Message);
-            throw; 
+            throw; // Re-throw to ensure container exits with error code
         }
         finally
         {

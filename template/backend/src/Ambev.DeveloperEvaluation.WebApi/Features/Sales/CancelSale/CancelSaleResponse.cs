@@ -1,0 +1,11 @@
+namespace Ambev.DeveloperEvaluation.WebApi.Features.Sales.CancelSale;
+
+/// <summary>
+/// Represents the response after successfully cancelling a sale.
+/// </summary>
+public class CancelSaleResponse
+{
+    public Guid Id { get; set; }
+    public string SaleNumber { get; set; } = string.Empty;
+    public bool IsCancelled { get; set; }
+}

@@ -1,3 +1,4 @@
+using Ambev.DeveloperEvaluation.Common.Security;
 using Ambev.DeveloperEvaluation.Domain.Entities;
 using Ambev.DeveloperEvaluation.Domain.Enums;
 using Ambev.DeveloperEvaluation.Unit.Domain.Entities.TestData;
@@ -85,5 +86,58 @@ public class UserTests
         // Assert
         Assert.False(result.IsValid);
         Assert.NotEmpty(result.Errors);
+    }
+
+    /// <summary>
+    /// Tests that IUser.Id returns the user's ID as a string.
+    /// </summary>
+    [Fact(DisplayName = "Given user When getting Id through IUser interface Then returns ID as string")]
+    public void IUser_Id_ReturnsIdAsString()
+    {
+        // Arrange
+        var userId = Guid.NewGuid();
+        var user = UserTestData.GenerateValidUser();
+        user.Id = userId;
+
+        // Act
+        var id = ((IUser)user).Id;
+
+        // Assert
+        Assert.Equal(userId.ToString(), id);
+    }
+
+    /// <summary>
+    /// Tests that IUser.Username returns the user's username.
+    /// </summary>
+    [Fact(DisplayName = "Given user When getting Username through IUser interface Then returns username")]
+    public void IUser_Username_ReturnsUsername()
+    {
+        // Arrange
+        const string username = "testuser";
+        var user = UserTestData.GenerateValidUser();
+        user.Username = username;
+
+        // Act
+        var result = ((IUser)user).Username;
+
+        // Assert
+        Assert.Equal(username, result);
+    }
+
+    /// <summary>
+    /// Tests that IUser.Role returns the user's role as a string.
+    /// </summary>
+    [Fact(DisplayName = "Given user When getting Role through IUser interface Then returns role as string")]
+    public void IUser_Role_ReturnsRoleAsString()
+    {
+        // Arrange
+        var user = UserTestData.GenerateValidUser();
+        user.Role = UserRole.Admin;
+
+        // Act
+        var role = ((IUser)user).Role;
+
+        // Assert
+        Assert.Equal(UserRole.Admin.ToString(), role);
     }
 }

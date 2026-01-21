@@ -1,0 +1,17 @@
+{
+  "id": "1b2fdd38-7ace-4b6d-9de7-f1dfaf56d6a4",
+  "saleDate": "2026-01-16T21:25:55.476Z",
+  "customerId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "customerName": "string",
+  "branchId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "branchName": "string",
+  "items": [
+    {
+      "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "productName": "string",
+      "quantity": 10,
+      "unitPrice": 550
+    }
+  ]
+}
